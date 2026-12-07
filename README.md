@@ -41,6 +41,28 @@ Vite runs the frontend at `http://localhost:5173` by default. Set
 If a port is already in use, choose a free `PORT` in `backend/.env` and set
 `VITE_API_URL` to the same backend port.
 
+## Deploy to Vercel
+
+Deploy the frontend and backend as **two Vercel projects** from the same
+repository:
+
+1. Create a Vercel project for the backend and set its **Root Directory** to
+   `backend`. Add `MONGO_URI` (your MongoDB Atlas connection string) and
+   `JWT_SECRET` (a long, random secret) under **Settings → Environment
+   Variables**. Deploy it, then check
+   `https://<backend-deployment>.vercel.app/api/health`.
+2. Create another Vercel project for the frontend and set its **Root
+   Directory** to `frontend`. Set the build command to `npm run build`, the
+   output directory to `dist`, and add
+   `VITE_API_URL=https://<backend-deployment>.vercel.app/api`. Deploy the
+   frontend. The `frontend/vercel.json` rewrite supports client-side routes.
+
+Set environment variables for each Vercel environment you use (Production,
+Preview, or Development), and redeploy after changing them. In MongoDB Atlas,
+allow connections from Vercel in **Network Access**; Vercel serverless
+functions do not have a single fixed outbound IP by default. Keep the database
+credentials and `JWT_SECRET` out of the frontend project.
+
 ## Create an administrator
 
 New registrations are customers by default. Register the account that should
